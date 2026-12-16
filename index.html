@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Spotlight 4 • Module 3 • Now I Know! (pp. 54–55)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #fff8ee 0%, #e8f5ff 100%);
+    color: #263238;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(120deg, #ff7043, #ffa726);
+    color: #fff;
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(255, 112, 67, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand h1 { font-size: 1.15rem; font-weight: 800; }
+  .brand p { font-size: 0.82rem; opacity: 0.95; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .pill {
+    background: rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pill.active { background: #fff; color: #e64a19; }
+  .stars-badge {
+    background: #fff;
+    color: #e65100;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  main { max-width: 960px; margin: 16px auto 0; padding: 0 14px; }
+
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(38, 50, 56, 0.09);
+    margin-bottom: 20px;
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px dashed #eceff1;
+  }
+  .section-head h2 { font-size: 1.22rem; color: #e64a19; }
+  .section-head p { color: #607d8b; font-size: 0.9rem; margin-top: 3px; }
+  .score-tag {
+    background: #fff3e0;
+    color: #e65100;
+    font-weight: 800;
+    padding: 6px 13px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+  }
+
+  .jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .jump-link {
+    background: #ffffff;
+    border: 2px solid #81d4fa;
+    color: #0277bd;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  /* Game 1: Vocabulary */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .vocab-item {
+    border: 2px solid #eceff1;
+    border-radius: 18px;
+    padding: 15px;
+    text-align: center;
+    background: #fafafa;
+  }
+  .vocab-item.solved { border-color: #43a047; background: #e8f5e9; }
+  .emoji-box {
+    font-size: 3.1rem;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .say-btn {
+    background: #e1f5fe;
+    color: #0277bd;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .vocab-hint { font-size: 0.85rem; color: #607d8b; margin-bottom: 10px; }
+  .choice-row { display: flex; gap: 8px; justify-content: center; }
+  .opt-btn {
+    flex: 1;
+    padding: 11px 10px;
+    border-radius: 12px;
+    border: 2px solid #cfd8dc;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #263238;
+  }
+  .opt-btn.correct { background: #43a047; border-color: #43a047; color: #fff; }
+  .opt-btn.wrong { background: #e53935; border-color: #e53935; color: #fff; }
+
+  /* Game 2: Much / Many */
+  .grammar-list { display: flex; flex-direction: column; gap: 12px; }
+  .grammar-row {
+    background: #f8fbfd;
+    border: 2px solid #e1f5fe;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .grammar-row.solved { border-color: #43a047; background: #e8f5e9; }
+  .sentence-text { font-size: 1.02rem; font-weight: 600; line-height: 1.5; }
+  .blank-pill {
+    display: inline-block;
+    min-width: 68px;
+    padding: 2px 9px;
+    border-radius: 8px;
+    background: #fff3e0;
+    border: 2px dashed #ff9800;
+    color: #e65100;
+    text-align: center;
+    font-weight: 800;
+  }
+  .blank-pill.filled { background: #43a047; border: 2px solid #43a047; color: #fff; }
+  .mini-btns { display: flex; gap: 8px; align-items: center; }
+  .speak-mini {
+    background: #e1f5fe;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  /* Game 3: May I Match */
+  .match-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .match-wrap { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 9px; }
+  .match-col h3 { font-size: 0.9rem; color: #607d8b; text-transform: uppercase; margin-bottom: 3px; }
+  .match-card {
+    background: #fff;
+    border: 2px solid #cfd8dc;
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #263238;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .match-card.selected { border-color: #ff9800; background: #fff8e1; }
+  .match-card.matched { border-color: #43a047; background: #e8f5e9; color: #1b5e20; cursor: default; }
+  .match-card.wrong { border-color: #e53935; background: #ffebee; }
+
+  /* Game 4: Shop & Prices */
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .shop-card {
+    background: #fffdf7;
+    border: 2px solid #ffe082;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .shop-card.solved { border-color: #43a047; background: #e8f5e9; }
+  .shop-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid #ffecb3;
+  }
+  .price-tag {
+    background: #ff7043;
+    color: #fff;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 1.02rem;
+  }
+  .dialogue-box { font-size: 0.95rem; line-height: 1.8; }
+  .dialogue-box select {
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 2px solid #29b6f6;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #fff;
+    color: #263238;
+  }
+  .check-btn {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .check-btn:disabled { background: #43a047; cursor: default; }
+
+  /* Game 5: Fridge Yes/No */
+  .fridge-layout { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 740px) { .fridge-layout { grid-template-columns: 1fr; } }
+  .fridge-box {
+    background: linear-gradient(180deg, #e1f5fe 0%, #b3e5fc 100%);
+    border: 4px solid #0288d1;
+    border-radius: 22px;
+    padding: 14px;
+  }
+  .fridge-title { text-align: center; font-weight: 900; color: #01579b; margin-bottom: 10px; }
+  .shelf {
+    background: rgba(255,255,255,0.88);
+    border-bottom: 4px solid #81d4fa;
+    border-radius: 10px;
+    padding: 9px;
+    margin-bottom: 9px;
+    text-align: center;
+  }
+  .shelf:last-child { margin-bottom: 0; }
+  .shelf-items { font-size: 1.45rem; letter-spacing: 2px; }
+  .shelf-label { font-size: 0.8rem; color: #0277bd; font-weight: 700; margin-top: 3px; }
+  .yn-list { display: flex; flex-direction: column; gap: 10px; }
+  .yn-row {
+    background: #fafafa;
+    border: 2px solid #eceff1;
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .yn-row.solved { border-color: #43a047; background: #e8f5e9; }
+
+  /* Cheat Sheet */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .cheat-box { background: #fffdf5; border: 2px solid #ffe082; border-radius: 18px; padding: 16px; }
+  .cheat-box h3 { color: #e65100; margin-bottom: 10px; font-size: 1.04rem; }
+  .cheat-box ul { padding-left: 18px; line-height: 1.55; font-size: 0.92rem; }
+  .cheat-box li { margin-bottom: 6px; }
+  .word-chip {
+    display: inline-block;
+    background: #e1f5fe;
+    color: #01579b;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 3px;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Certificate */
+  .cert-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+    background: #f5f7fa;
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .cert-controls input {
+    flex: 1;
+    min-width: 210px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #cfd8dc;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .cert-paper {
+    background: linear-gradient(135deg, #fffdf7 0%, #fff8e1 100%);
+    border: 10px double #ffb300;
+    border-radius: 24px;
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .cert-medal { font-size: 3.4rem; margin-bottom: 6px; }
+  .cert-title { font-size: 1.8rem; font-weight: 900; color: #e65100; text-transform: uppercase; }
+  .cert-sub { font-size: 0.98rem; color: #6d4c41; margin: 8px 0 16px; font-weight: 600; }
+  .cert-name {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0277bd;
+    border-bottom: 3px solid #ffb300;
+    display: inline-block;
+    padding: 4px 24px;
+    margin: 6px 0 16px;
+  }
+  .cert-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0; }
+  .cert-stat-pill {
+    background: #fff;
+    border: 2px solid #ffe082;
+    border-radius: 14px;
+    padding: 9px 16px;
+    font-weight: 800;
+    color: #4e342e;
+  }
+  .locked-banner {
+    background: #fff3e0;
+    border: 2px dashed #ff9800;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #e65100;
+    font-weight: 700;
+  }
+  .hidden { display: none !important; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    header, .jump-bar, .cert-controls, .locked-banner, #sec-g1, #sec-g2, #sec-g3, #sec-g4, #sec-g5, #sec-cheat { display: none !important; }
+    main { margin: 0; max-width: 100%; }
+    .card { box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Spotlight 4 • Module 3: Now I Know!</h1>
+      <p>Игровой тренажёр со звуком (стр. 54–55)</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="pill" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+      <button type="button" class="pill active" id="voiceBtn" onclick="toggleVoice()">🔊 Озвучка: Вкл</button>
+      <button type="button" class="pill" onclick="testSound()">🔔 Тест звука</button>
+      <div class="stars-badge">⭐ <span id="totalStars">0</span> / 100</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="jump-bar">
+    <a class="jump-link" href="#sec-g1">1. Продукты (18⭐)</a>
+    <a class="jump-link" href="#sec-g2">2. Much/Many (20⭐)</a>
+    <a class="jump-link" href="#sec-g3">3. May I...? (30⭐)</a>
+    <a class="jump-link" href="#sec-g4">4. Магазин (12⭐)</a>
+    <a class="jump-link" href="#sec-g5">5. Холодильник (20⭐)</a>
+    <a class="jump-link" href="#sec-cheat">📖 Шпаргалка</a>
+    <a class="jump-link" href="#sec-cert">🏆 Сертификат</a>
+  </div>
+
+  <!-- GAME 1 -->
+  <section id="sec-g1" class="card">
+    <div class="section-head">
+      <div>
+        <h2>Игра 1. Угадай продукт (Look, read and choose)</h2>
+        <p>Нажми <b>«🔊 Послушать»</b> или на картинку, а затем выбери правильное слово (по 3 ⭐ за ответ).</p>
+      </div>
+      <div class="score-tag" id="badge-g1">0 / 18 ⭐</div>
+    </div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- GAME 2 -->
+  <section id="sec-g2" class="card">
+    <div class="section-head">
+      <div>
+        <h2>Игра 2. Детектив Much или Many (Choose the correct word)</h2>
+        <p>Выбери <b>much</b> (неисчисляемые) или <b>many</b> (исчисляемые). По 4 ⭐ за предложение.</p>
+      </div>
+      <div class="score-tag" id="badge-g2">0 / 20 ⭐</div>
+    </div>
+    <div class="grammar-list" id="grammarList"></div>
+  </section>
+
+  <!-- GAME 3 -->
+  <section id="sec-g3" class="card">
+    <div class="section-head">
+      <div>
+        <h2>Игра 3. Вежливые просьбы (Read and match)</h2>
+        <p>Нажми на вопрос слева, а затем на подходящий ответ справа (по 5 ⭐ за пару).</p>
+      </div>
+      <div class="score-tag" id="badge-g3">0 / 30 ⭐</div>
+    </div>
+    <div class="match-wrap">
+      <div class="match-col" id="matchLeft"><h3>Вопросы (Questions)</h3></div>
+      <div class="match-col" id="matchRight"><h3>Ответы (Answers)</h3></div>
+    </div>
+  </section>
+
+  <!-- GAME 4 -->
+  <section id="sec-g4" class="card">
+    <div class="section-head">
+      <div>
+        <h2>Игра 4. В магазине у прилавка (Look, read and complete)</h2>
+        <p>Посмотри на упаковку и ценник, дополни диалог и нажми «Проверить» (по 4 ⭐ за диалог).</p>
+      </div>
+      <div class="score-tag" id="badge-g4">0 / 12 ⭐</div>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- GAME 5 -->
+  <section id="sec-g5" class="card">
+    <div class="section-head">
+      <div>
+        <h2>Игра 5. Ревизия холодильника (Look, read and say yes or no)</h2>
+        <p>Проверь продукты на полках и нажми <b>Yes</b> (правда) или <b>No</b> (неправда). По 4 ⭐ за пункт.</p>
+      </div>
+      <div class="score-tag" id="badge-g5">0 / 20 ⭐</div>
+    </div>
+    <div class="fridge-layout">
+      <div class="fridge-box">
+        <div class="fridge-title">🧊 Что в холодильнике?</div>
+        <div class="shelf">
+          <div class="shelf-items">🍅🍅🍅 &nbsp; 🥚🥚🥚🥚🥚🥚</div>
+          <div class="shelf-label">3 помидора • 6 яиц</div>
+        </div>
+        <div class="shelf">
+          <div class="shelf-items">🧈 &nbsp; 🍞🍞</div>
+          <div class="shelf-label">1 пачка масла • 2 батона хлеба</div>
+        </div>
+        <div class="shelf">
+          <div class="shelf-items">🫒🫙 &nbsp; 🍪🍪🍪🍪🍪🍪🍪🍪</div>
+          <div class="shelf-label">1 бутылка оливкового масла • много печенья</div>
+        </div>
+      </div>
+      <div class="yn-list" id="ynList"></div>
+    </div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="sec-cheat" class="card">
+    <div class="section-head">
+      <div>
+        <h2>📖 Шпаргалка по Module 3 (стр. 54–55)</h2>
+        <p>Нажимай на синие кнопки со словами, чтобы услышать произношение.</p>
+      </div>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-box">
+        <h3>1. Словарь и упаковки (Food & Containers)</h3>
+        <div id="cheatChips"></div>
+      </div>
+      <div class="cheat-box">
+        <h3>2. Правило: Much / Many / A lot of</h3>
+        <ul>
+          <li><b>Many</b> (много) — с тем, что можно посчитать поштучно (вопросы и отрицания): <i>How <b>many</b> mangoes? There aren't <b>many</b> eggs.</i></li>
+          <li><b>Much</b> (много) — с жидкостями, сыпучим и едой, которую не считают штуками (вопросы и отрицания): <i>How <b>much</b> bread? There isn't <b>much</b> butter.</i></li>
+          <li><b>A lot of</b> (много) — в утвердительных предложениях для любых слов: <i>There are <b>a lot of</b> biscuits.</i></li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>3. Просьбы с «May I...?» (Можно мне...?)</h3>
+        <ul>
+          <li><b>May I have a piece of that cake?</b> — Можно мне кусочек того торта? → <i>Here you are.</i> (Вот, пожалуйста.)</li>
+          <li><b>May I leave the room?</b> — Можно выйти из комнаты? → <i>Yes, but don't be too long.</i> (Да, но не задерживайся.)</li>
+          <li><b>May I use your phone?</b> — Можно воспользоваться телефоном? → <i>Yes, of course.</i> (Да, конечно.)</li>
+          <li><b>May I bring my sister to your party?</b> — Можно привести сестру на вечеринку? → <i>Of course you may. What's her name?</i></li>
+          <li><b>May I eat my dinner in the living room?</b> — Можно поужинать в гостиной? → <i>No, you may not. You can eat it in the kitchen.</i></li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h3>4. Покупки и цены (Prices)</h3>
+        <ul>
+          <li><b>Can I have a carton of milk, please?</b> — Можно мне пакет молока, пожалуйста?</li>
+          <li><b>Here you are. That's one pound, please.</b> — Вот, пожалуйста. С вас 1 фунт.</li>
+          <li><b>£1.00</b> = <i>one pound</i> (один фунт)</li>
+          <li><b>85p</b> = <i>eighty-five pence</i> (85 пенсов)</li>
+          <li><b>73p</b> = <i>seventy-three pence</i> (73 пенса)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section id="sec-cert" class="card">
+    <div class="section-head">
+      <div>
+        <h2>🏆 Именной сертификат (Spotlight 4 • Module 3)</h2>
+        <p>Набери минимум <b>75 звёзд</b> из 100, впиши имя ученика и распечатай сертификат!</p>
+      </div>
+      <div class="score-tag" id="badge-cert">Набрано: 0 / 100 ⭐</div>
+    </div>
+
+    <div class="locked-banner" id="certLockBanner">
+      🔒 Чтобы открыть финальный сертификат, набери ещё <b id="starsNeeded">75</b> ⭐ в играх!
+    </div>
+
+    <div class="cert-controls">
+      <input type="text" id="studentNameInput" placeholder="Введи имя и фамилию ученика..." oninput="updateName(this.value)">
+      <button type="button" class="check-btn" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+
+    <div class="cert-paper" id="certPaper">
+      <div class="cert-medal">🏅</div>
+      <div class="cert-title">Certificate of Achievement</div>
+      <div class="cert-sub">Настоящим награждается</div>
+      <div class="cert-name" id="certStudentName">Super Student</div>
+      <div class="cert-sub">за успешное прохождение интерактивного тренажёра<br><b>Spotlight 4 • Module 3 «Now I Know!» (pp. 54–55)</b></div>
+      <div class="cert-stats">
+        <div class="cert-stat-pill">⭐ Итоговый счёт: <span id="certScore">0</span> / 100</div>
+        <div class="cert-stat-pill">🎯 Оценка: <span id="certGrade">Нужно 75 ⭐</span></div>
+        <div class="cert-stat-pill">📅 Дата: <span id="certDate"></span></div>
+      </div>
+      <p style="font-size: 0.9rem; color: #795548; margin-top: 12px;">Great job! You know food words, much/many, polite requests and prices!</p>
+    </div>
+  </section>
+</main>
+
+<script>
+var scores = { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0 };
+var voiceEnabled = true;
+var musicPlaying = false;
+var audioCtx = null;
+var musicTimer = null;
+var noteIndex = 0;
+var selectedVoice = null;
+
+function loadVoices() {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    var voices = window.speechSynthesis.getVoices();
+    if (!voices || !voices.length) return;
+    selectedVoice =
+      voices.find(function(v) { return v.lang === 'en-GB'; }) ||
+      voices.find(function(v) { return v.lang && v.lang.indexOf('en') === 0; }) ||
+      voices[0];
+  } catch (e) {}
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function initAudio() {
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  } catch (e) {}
+}
+
+function playTone(freq, duration, type, vol) {
+  if (!audioCtx) return;
+  try {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol || 0.07, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.22));
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + (duration || 0.22));
+  } catch (e) {}
+}
+
+function playSfx(kind) {
+  initAudio();
+  if (kind === 'ok') {
+    playTone(523.25, 0.14, 'triangle', 0.13);
+    setTimeout(function() { playTone(659.25, 0.14, 'triangle', 0.13); }, 110);
+    setTimeout(function() { playTone(783.99, 0.24, 'triangle', 0.13); }, 220);
+  } else if (kind === 'err') {
+    playTone(230, 0.18, 'sawtooth', 0.09);
+    setTimeout(function() { playTone(185, 0.25, 'sawtooth', 0.09); }, 150);
+  }
+}
+
+var melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  523.25, 659.25, 783.99, 880.00,
+  783.99, 659.25, 587.33, 493.88
+];
+
+function toggleMusic() {
+  initAudio();
+  var btn = document.getElementById('musicBtn');
+  if (!musicPlaying) {
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: Вкл';
+    btn.classList.add('active');
+    musicTimer = setInterval(function() {
+      if (musicPlaying) {
+        playTone(melody[noteIndex % melody.length], 0.34, 'sine', 0.035);
+        noteIndex++;
+      }
+    }, 430);
+  } else {
+    musicPlaying = false;
+    btn.textContent = '🎵 Музыка: Выкл';
+    btn.classList.remove('active');
+    clearInterval(musicTimer);
+  }
+}
+
+function toggleVoice() {
+  voiceEnabled = !voiceEnabled;
+  var btn = document.getElementById('voiceBtn');
+  btn.textContent = voiceEnabled ? '🔊 Озвучка: Вкл' : '🔇 Озвучка: Выкл';
+  btn.classList.toggle('active', voiceEnabled);
+}
+
+function speak(text) {
+  initAudio();
+  if (!voiceEnabled) return;
+  try {
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      if (selectedVoice) u.voice = selectedVoice;
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
+
+function testSound() {
+  playSfx('ok');
+  speak('Hello! Let us learn English together!');
+}
+
+function addPoints(game, pts) {
+  scores[game] += pts;
+  var maxMap = { g1: 18, g2: 20, g3: 30, g4: 12, g5: 20 };
+  document.getElementById('badge-' + game).textContent = scores[game] + ' / ' + maxMap[game] + ' ⭐';
+
+  var total = scores.g1 + scores.g2 + scores.g3 + scores.g4 + scores.g5;
+  document.getElementById('totalStars').textContent = total;
+  document.getElementById('badge-cert').textContent = 'Набрано: ' + total + ' / 100 ⭐';
+  document.getElementById('certScore').textContent = total;
+
+  var grade = '3 (Good)';
+  if (total >= 90) grade = '5 (Excellent!)';
+  else if (total >= 75) grade = '4 (Very Good!)';
+  document.getElementById('certGrade').textContent = total >= 75 ? grade : 'Нужно 75 ⭐';
+
+  var lockBanner = document.getElementById('certLockBanner');
+  if (total >= 75) {
+    lockBanner.classList.add('hidden');
+  } else {
+    lockBanner.classList.remove('hidden');
+    document.getElementById('starsNeeded').textContent = 75 - total;
+  }
+}
+
+// GAME 1
+var vocabData = [
+  { emoji: '🥫🫘', hint: 'Консервированная фасоль', options: ['beans', 'peas'], ans: 'beans' },
+  { emoji: '🥥', hint: 'Тропический орех с молоком', options: ['coconut', 'mango'], ans: 'coconut' },
+  { emoji: '🫒🫙', hint: 'Масло для салата из оливок', options: ['olive oil', 'lemonade'], ans: 'olive oil' },
+  { emoji: '🍍', hint: 'Сладкий тропический фрукт', options: ['pineapple', 'orange'], ans: 'pineapple' },
+  { emoji: '🧂', hint: 'Белая приправа для еды', options: ['flour', 'sugar'], ans: 'sugar' },
+  { emoji: '🧂⚫', hint: 'Чёрная острая приправа', options: ['salt', 'pepper'], ans: 'pepper' }
+];
+
+(function buildG1() {
+  var grid = document.getElementById('vocabGrid');
+  vocabData.forEach(function(item) {
+    var card = document.createElement('div');
+    card.className = 'vocab-item';
+
+    var em = document.createElement('div');
+    em.className = 'emoji-box';
+    em.textContent = item.emoji;
+    em.onclick = function() { speak(item.ans); };
+
+    var say = document.createElement('button');
+    say.type = 'button';
+    say.className = 'say-btn';
+    say.textContent = '🔊 Послушать слово';
+    say.onclick = function() { speak(item.ans); };
+
+    var hint = document.createElement('div');
+    hint.className = 'vocab-hint';
+    hint.textContent = item.hint;
+
+    var row = document.createElement('div');
+    row.className = 'choice-row';
+
+    item.options.forEach(function(opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = function() {
+        if (card.classList.contains('solved')) return;
+        speak(opt);
+        if (opt === item.ans) {
+          btn.classList.add('correct');
+          card.classList.add('solved');
+          var all = row.querySelectorAll('button');
+          for (var i = 0; i < all.length; i++) all[i].disabled = true;
+          playSfx('ok');
+          addPoints('g1', 3);
+        } else {
+          btn.classList.add('wrong');
+          playSfx('err');
+          setTimeout(function() { btn.classList.remove('wrong'); }, 650);
+        }
+      };
+      row.appendChild(btn);
+    });
+
+    card.appendChild(em);
+    card.appendChild(say);
+    card.appendChild(hint);
+    card.appendChild(row);
+    grid.appendChild(card);
+  });
+})();
+
+// GAME 2
+var grammarData = [
+  { pre: "We don't need", post: "sugar.", ans: "much", full: "We don't need much sugar." },
+  { pre: "Do we need", post: "mangoes for the fruit salad?", ans: "many", full: "Do we need many mangoes for the fruit salad?" },
+  { pre: "There isn't", post: "butter left in the fridge.", ans: "much", full: "There isn't much butter left in the fridge." },
+  { pre: "There are a lot of", post: "in the basket.", ans: "oranges", opts: ["oranges", "orange"], full: "There are a lot of oranges in the basket." },
+  { pre: "How", post: "bread have we got?", ans: "much", full: "How much bread have we got?" }
+];
+
+(function buildG2() {
+  var list = document.getElementById('grammarList');
+  grammarData.forEach(function(item, idx) {
+    var opts = item.opts || ['much', 'many'];
+    var row = document.createElement('div');
+    row.className = 'grammar-row';
+
+    var txt = document.createElement('div');
+    txt.className = 'sentence-text';
+    var blank = document.createElement('span');
+    blank.className = 'blank-pill';
+    blank.textContent = '?';
+
+    txt.appendChild(document.createTextNode((idx + 1) + '. ' + item.pre + ' '));
+    txt.appendChild(blank);
+    txt.appendChild(document.createTextNode(' ' + item.post));
+
+    var btns = document.createElement('div');
+    btns.className = 'mini-btns';
+
+    var spk = document.createElement('button');
+    spk.type = 'button';
+    spk.className = 'speak-mini';
+    spk.textContent = '🔊';
+    spk.onclick = function() { speak(item.full); };
+    btns.appendChild(spk);
+
+    opts.forEach(function(o) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = o;
+      btn.onclick = function() {
+        if (row.classList.contains('solved')) return;
+        if (o === item.ans) {
+          row.classList.add('solved');
+          blank.textContent = o;
+          blank.classList.add('filled');
+          btn.classList.add('correct');
+          var all = btns.querySelectorAll('.opt-btn');
+          for (var i = 0; i < all.length; i++) all[i].disabled = true;
+          playSfx('ok');
+          speak(item.full);
+          addPoints('g2', 4);
+        } else {
+          btn.classList.add('wrong');
+          playSfx('err');
+          setTimeout(function() { btn.classList.remove('wrong'); }, 650);
+        }
+      };
+      btns.appendChild(btn);
+    });
+
+    row.appendChild(txt);
+    row.appendChild(btns);
+    list.appendChild(row);
+  });
+})();
+
+// GAME 3
+var matchPairs = [
+  { id: 1, q: "1. May I have a piece of that cake, please?", a: "B. Here you are." },
+  { id: 2, q: "2. May I leave the room, please?", a: "D. Yes, but don't be too long." },
+  { id: 3, q: "3. May I use your phone?", a: "E. Yes, of course." },
+  { id: 4, q: "4. May I bring my sister to your party?", a: "F. Of course you may. What's her name?" },
+  { id: 5, q: "5. May I eat my dinner in the living room, please?", a: "A. No, you may not. You can eat it in the kitchen." },
+  { id: 6, q: "6. May I have a pen, please?", a: "C. Not yet. It's still very hot!" }
+];
+
+var selectedLeft = null;
+var selectedRight = null;
+
+function handleMatch(btn, textToSpeak) {
+  if (btn.classList.contains('matched')) return;
+  speak(textToSpeak);
+  var side = btn.getAttribute('data-side');
+  if (side === 'L') {
+    if (selectedLeft) selectedLeft.classList.remove('selected');
+    selectedLeft = btn;
+    btn.classList.add('selected');
+  } else {
+    if (selectedRight) selectedRight.classList.remove('selected');
+    selectedRight = btn;
+    btn.classList.add('selected');
+  }
+
+  if (selectedLeft && selectedRight) {
+    if (selectedLeft.getAttribute('data-id') === selectedRight.getAttribute('data-id')) {
+      selectedLeft.classList.remove('selected');
+      selectedRight.classList.remove('selected');
+      selectedLeft.classList.add('matched');
+      selectedRight.classList.add('matched');
+      selectedLeft.disabled = true;
+      selectedRight.disabled = true;
+      selectedLeft = null;
+      selectedRight = null;
+      playSfx('ok');
+      addPoints('g3', 5);
+    } else {
+      var l = selectedLeft;
+      var r = selectedRight;
+      l.classList.add('wrong');
+      r.classList.add('wrong');
+      playSfx('err');
+      selectedLeft = null;
+      selectedRight = null;
+      setTimeout(function() {
+        l.classList.remove('selected', 'wrong');
+        r.classList.remove('selected', 'wrong');
+      }, 650);
+    }
+  }
+}
+
+(function buildG3() {
+  var leftCol = document.getElementById('matchLeft');
+  var rightCol = document.getElementById('matchRight');
+  var shuffledRight = matchPairs.slice().sort(function() { return Math.random() - 0.5; });
+
+  matchPairs.forEach(function(p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'match-card';
+    b.setAttribute('data-id', p.id);
+    b.setAttribute('data-side', 'L');
+    b.innerHTML = '<span>' + p.q + '</span><span>🔊</span>';
+    b.onclick = function() { handleMatch(b, p.q.slice(3)); };
+    leftCol.appendChild(b);
+  });
+
+  shuffledRight.forEach(function(p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'match-card';
+    b.setAttribute('data-id', p.id);
+    b.setAttribute('data-side', 'R');
+    b.innerHTML = '<span>' + p.a + '</span><span>🔊</span>';
+    b.onclick = function() { handleMatch(b, p.a.slice(3)); };
+    rightCol.appendChild(b);
+  });
+})();
+
+// GAME 4
+var shopData = [
+  {
+    emoji: '🫙🍓',
+    label: 'Банка варенья',
+    price: '89p',
+    itemOpts: ['jar of jam', 'carton of milk', 'loaf of bread'],
+    itemAns: 'jar of jam',
+    priceOpts: ['eighty-nine pence', 'ninety-eight pence', 'one pound'],
+    priceAns: 'eighty-nine pence'
+  },
+  {
+    emoji: '🧃🍎',
+    label: 'Пакет сока',
+    price: '85p',
+    itemOpts: ['carton of juice', 'bottle of coke', 'tin of beans'],
+    itemAns: 'carton of juice',
+    priceOpts: ['eighty-five pence', 'fifty-eight pence', 'seventy-three pence'],
+    priceAns: 'eighty-five pence'
+  },
+  {
+    emoji: '🍞',
+    label: 'Буханка хлеба',
+    price: '73p',
+    itemOpts: ['loaf of bread', 'packet of biscuits', 'kilo of potatoes'],
+    itemAns: 'loaf of bread',
+    priceOpts: ['seventy-three pence', 'thirty-seven pence', 'eighty-nine pence'],
+    priceAns: 'seventy-three pence'
+  }
+];
+
+(function buildG4() {
+  var grid = document.getElementById('shopGrid');
+  shopData.forEach(function(s) {
+    var card = document.createElement('div');
+    card.className = 'shop-card';
+
+    var top = document.createElement('div');
+    top.className = 'shop-top';
+    top.innerHTML = '<div><span style="font-size:2.1rem">' + s.emoji + '</span> <b>' + s.label + '</b></div><div class="price-tag">' + s.price + '</div>';
+
+    var box = document.createElement('div');
+    box.className = 'dialogue-box';
+
+    var selItem = document.createElement('select');
+    selItem.innerHTML = '<option value="">— выбери —</option>' + s.itemOpts.map(function(o) { return '<option value="' + o + '">' + o + '</option>'; }).join('');
+
+    var selPrice = document.createElement('select');
+    selPrice.innerHTML = '<option value="">— цена —</option>' + s.priceOpts.map(function(o) { return '<option value="' + o + '">' + o + '</option>'; }).join('');
+
+    box.appendChild(document.createTextNode('A: Can I have a '));
+    box.appendChild(selItem);
+    box.appendChild(document.createTextNode(', please?'));
+    box.appendChild(document.createElement('br'));
+    box.appendChild(document.createTextNode("B: Here you are. That's "));
+    box.appendChild(selPrice);
+    box.appendChild(document.createTextNode(', please.'));
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'check-btn';
+    btn.textContent = 'Проверить диалог';
+    btn.onclick = function() {
+      if (card.classList.contains('solved')) return;
+      if (selItem.value === s.itemAns && selPrice.value === s.priceAns) {
+        card.classList.add('solved');
+        selItem.disabled = true;
+        selPrice.disabled = true;
+        btn.textContent = '✅ Верно! +4 ⭐';
+        btn.disabled = true;
+        playSfx('ok');
+        speak('Can I have a ' + s.itemAns + ', please? Here you are. That is ' + s.priceAns + ', please.');
+        addPoints('g4', 4);
+      } else {
+        playSfx('err');
+      }
+    };
+
+    card.appendChild(top);
+    card.appendChild(box);
+    card.appendChild(btn);
+    grid.appendChild(card);
+  });
+})();
+
+// GAME 5
+var ynData = [
+  { text: "1. There are a lot of tomatoes.", ans: "no" },
+  { text: "2. There is a lot of olive oil.", ans: "no" },
+  { text: "3. There are a lot of biscuits.", ans: "yes" },
+  { text: "4. There are a lot of eggs.", ans: "yes" },
+  { text: "5. There is a lot of butter.", ans: "no" }
+];
+
+(function buildG5() {
+  var list = document.getElementById('ynList');
+  ynData.forEach(function(item) {
+    var row = document.createElement('div');
+    row.className = 'yn-row';
+
+    var txt = document.createElement('div');
+    txt.className = 'sentence-text';
+    txt.textContent = item.text;
+
+    var btns = document.createElement('div');
+    btns.className = 'mini-btns';
+
+    var spk = document.createElement('button');
+    spk.type = 'button';
+    spk.className = 'speak-mini';
+    spk.textContent = '🔊';
+    spk.onclick = function() { speak(item.text.slice(3)); };
+    btns.appendChild(spk);
+
+    ['yes', 'no'].forEach(function(choice) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.textContent = choice === 'yes' ? 'Yes' : 'No';
+      btn.onclick = function() {
+        if (row.classList.contains('solved')) return;
+        if (choice === item.ans) {
+          row.classList.add('solved');
+          btn.classList.add('correct');
+          var all = btns.querySelectorAll('.opt-btn');
+          for (var i = 0; i < all.length; i++) all[i].disabled = true;
+          playSfx('ok');
+          speak(choice);
+          addPoints('g5', 4);
+        } else {
+          btn.classList.add('wrong');
+          playSfx('err');
+          setTimeout(function() { btn.classList.remove('wrong'); }, 650);
+        }
+      };
+      btns.appendChild(btn);
+    });
+
+    row.appendChild(txt);
+    row.appendChild(btns);
+    list.appendChild(row);
+  });
+})();
+
+// CHEAT SHEET
+(function buildCheat() {
+  var words = [
+    ['beans', 'фасоль'], ['sugar', 'сахар'], ['coconut', 'кокос'],
+    ['mango', 'манго'], ['olive oil', 'оливковое масло'], ['lemonade', 'лимонад'],
+    ['salt', 'соль'], ['pepper', 'перец'], ['pineapple', 'ананас'],
+    ['orange', 'апельсин'], ['a jar of jam', 'банка варенья'],
+    ['a carton of milk', 'пакет молока'], ['a loaf of bread', 'буханка хлеба']
+  ];
+  var box = document.getElementById('cheatChips');
+  words.forEach(function(w) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'word-chip';
+    chip.textContent = '🔊 ' + w[0] + ' — ' + w[1];
+    chip.onclick = function() { speak(w[0]); };
+    box.appendChild(chip);
+  });
+})();
+
+function updateName(val) {
+  document.getElementById('certStudentName').textContent = (val && val.trim()) ? val.trim() : 'Super Student';
+}
+
+document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+</script>
+</body>
+</html>

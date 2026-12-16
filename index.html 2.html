@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 — Module 3 (pp. 50–51) Interactive Games v2</title>
+<style>
+  :root {
+    --bg: #fdf6e9;
+    --card: #ffffff;
+    --primary: #ff6b35;
+    --primary-dark: #e0521e;
+    --secondary: #2ec4b6;
+    --secondary-dark: #209c90;
+    --accent: #ffbe0b;
+    --purple: #8338ec;
+    --text: #2b2d42;
+    --muted: #6c757d;
+    --success: #2a9d8f;
+    --danger: #e63946;
+    --shadow: 0 8px 20px rgba(43,45,66,0.1);
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    background-image: radial-gradient(#ffe3b8 2px, transparent 2px);
+    background-size: 28px 28px;
+  }
+  header {
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+    color: white; padding: 12px 18px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12); position: sticky; top: 0; z-index: 100;
+  }
+  .brand h1 { margin: 0; font-size: 1.25rem; }
+  .brand span { font-size: 0.85rem; opacity: 0.92; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .badge-stars {
+    background: rgba(0,0,0,0.22); padding: 6px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 6px;
+  }
+  .btn {
+    border: none; border-radius: 12px; padding: 8px 13px; font-weight: 700;
+    cursor: pointer; transition: transform 0.12s, background 0.15s; font-size: 0.88rem;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-light { background: #fff; color: var(--primary-dark); }
+  .btn-light:hover { background: #fff3e6; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: var(--secondary); color: #fff; }
+  .btn-secondary:hover { background: var(--secondary-dark); }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover { background: #6b24d6; }
+  .btn-accent { background: var(--accent); color: #2b2d42; }
+
+  .music-panel {
+    background: rgba(255,255,255,0.18); padding: 5px 10px; border-radius: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem;
+  }
+  .music-panel select, .music-panel input[type=range] {
+    border-radius: 8px; border: none; padding: 4px 6px; font-weight: 700; cursor: pointer;
+  }
+
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 14px 16px; max-width: 1120px; margin: 0 auto;
+  }
+  .tab-btn {
+    background: #fff; border: 2px solid #ffd59e; color: var(--text);
+    padding: 10px 14px; border-radius: 14px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; font-size: 0.92rem;
+  }
+  .tab-btn.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(255,107,53,0.35);
+  }
+
+  main { max-width: 1060px; margin: 0 auto 40px; padding: 0 16px; }
+  .panel {
+    display: none; background: var(--card); border-radius: 22px; padding: 24px;
+    box-shadow: var(--shadow); border: 3px solid #ffe5c2;
+  }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .game-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    border-bottom: 2px dashed #ffe0b5; padding-bottom: 12px; margin-bottom: 18px; gap: 10px;
+  }
+  .game-header h2 { margin: 0; color: var(--primary-dark); font-size: 1.35rem; }
+  .rule-box {
+    background: #fff8eb; border-left: 5px solid var(--accent); padding: 10px 14px;
+    border-radius: 10px; margin-bottom: 16px; font-size: 0.95rem;
+  }
+
+  /* Game 1: Crunch Munch Swish */
+  .food-stage {
+    text-align: center; background: #f8f9fa; border-radius: 18px; padding: 20px;
+    margin-bottom: 18px; border: 2px solid #e9ecef;
+  }
+  .big-emoji { font-size: 4.5rem; line-height: 1.1; display: block; margin-bottom: 8px; }
+  .food-word { font-size: 1.65rem; font-weight: 800; color: var(--text); }
+  .food-trans { font-size: 0.95rem; color: var(--muted); margin-top: 4px; }
+  .buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .bucket {
+    border-radius: 18px; padding: 18px; text-align: center; color: #fff; cursor: pointer;
+    border: none; transition: transform 0.15s; box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  }
+  .bucket:hover { transform: translateY(-3px); }
+  .bucket h3 { margin: 0 0 6px; font-size: 1.35rem; }
+  .bucket p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+  .b-crunch { background: linear-gradient(135deg, #f77f00, #fcbf49); color: #2b2d42; }
+  .b-munch { background: linear-gradient(135deg, #e63946, #ff758f); }
+  .b-swish { background: linear-gradient(135deg, #0096c7, #48cae4); }
+
+  /* Game 2: Grid Figure It Out */
+  .grid-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 820px) { .grid-layout { grid-template-columns: 1fr; } }
+  .coord-table {
+    width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .coord-table th, .coord-table td {
+    border: 1px solid #ffd59e; text-align: center; padding: 6px 2px; font-size: 1.15rem;
+  }
+  .coord-table th { background: #ffedd5; font-size: 0.85rem; color: var(--primary-dark); }
+  .coord-cell { cursor: pointer; transition: background 0.15s; user-select: none; }
+  .coord-cell:hover { background: #fff3cd; }
+  .coord-cell.selected { background: #ffbe0b; transform: scale(1.08); }
+  .clue-card {
+    background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 16px; padding: 18px;
+  }
+  .option-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .opt-btn {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+    text-align: left; font-size: 1rem; font-weight: 700; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #fff7ed; }
+
+  /* Game 3: Karaoke Builder */
+  .song-box {
+    background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 18px;
+    font-size: 1.2rem; line-height: 2; text-align: center; margin-bottom: 16px;
+  }
+  .blank-slot {
+    display: inline-block; min-width: 110px; padding: 0 10px; border-bottom: 3px dashed var(--primary);
+    color: var(--primary-dark); font-weight: 800; background: #fff; border-radius: 8px;
+  }
+  .word-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .word-chip {
+    background: var(--secondary); color: #fff; border: none; border-radius: 12px;
+    padding: 10px 18px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  }
+  .word-chip:hover { background: var(--secondary-dark); }
+
+  /* Game 4: Family Picnic */
+  .sentence-builder {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+    background: #f3f0ff; border: 2px solid #d0bfff; border-radius: 16px; padding: 20px;
+    margin-bottom: 18px;
+  }
+  .builder-slot {
+    background: #fff; border: 2px solid #8338ec; border-radius: 12px; padding: 10px 18px;
+    font-size: 1.2rem; font-weight: 800; min-width: 130px; text-align: center;
+  }
+  .choice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+
+  /* Game 5: Hot/Cold Wet/Dry */
+  .duel-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .duel-btn {
+    padding: 24px 16px; font-size: 1.35rem; font-weight: 800; border-radius: 18px;
+    border: none; cursor: pointer; color: #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+  .d-hot { background: linear-gradient(135deg, #ef4444, #f97316); }
+  .d-cold { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .d-wet { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+  .d-dry { background: linear-gradient(135deg, #d97706, #fbbf24); color: #2b2d42; }
+
+  .feedback {
+    margin-top: 14px; padding: 12px; border-radius: 12px; font-weight: 700;
+    text-align: center; min-height: 46px; font-size: 1.05rem;
+  }
+  .fb-ok { background: #d1fae5; color: #065f46; }
+  .fb-err { background: #fee2e2; color: #991b1b; }
+
+  /* Cheat sheet & Certificate */
+  .cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .cheat-card {
+    background: #fffaf0; border: 2px solid #fed7aa; border-radius: 16px; padding: 16px;
+  }
+  .cheat-card h3 { margin-top: 0; color: var(--primary-dark); }
+
+  .cert-wrapper {
+    border: 10px double #f59e0b; border-radius: 20px; padding: 30px; text-align: center;
+    background: radial-gradient(circle at top, #fffbeb, #fef3c7); position: relative;
+  }
+  .cert-title { font-size: 2rem; color: #b45309; margin: 0 0 8px; letter-spacing: 1px; }
+  .cert-name-input {
+    font-size: 1.4rem; font-weight: 800; text-align: center; border: none;
+    border-bottom: 3px solid #b45309; background: transparent; padding: 6px 12px;
+    color: #1e293b; width: 80%; max-width: 380px; margin: 12px 0;
+  }
+  .lock-overlay {
+    background: #fff3cd; border: 2px dashed #f59e0b; border-radius: 14px;
+    padding: 16px; margin-bottom: 18px; text-align: center;
+  }
+
+  @media print {
+    header, nav, .no-print { display: none !important; }
+    body { background: #fff; }
+    .panel { display: none !important; border: none; box-shadow: none; }
+    #panel-cert { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>🍎 Spotlight 3 • Module 3 (pp. 50–51)</h1>
+    <span>I like food, I love it! &amp; Figure it out!</span>
+  </div>
+  <div class="controls">
+    <div class="badge-stars">⭐ <span id="starCount">0</span> / 120</div>
+    <div class="music-panel">
+      <button class="btn btn-light" id="musicToggle" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <select id="melodySelect" onchange="changeMelody()" title="Выбор мелодии">
+        <option value="sunny">🎶 Sunny Picnic</option>
+        <option value="marimba">🌴 Tropical Marimba</option>
+        <option value="arcade">🎮 Fun Arcade</option>
+      </select>
+      <span title="Скорость музыки">⚡</span>
+      <input type="range" id="tempoSlider" min="0.7" max="1.5" step="0.1" value="1.0" oninput="updateTempo()" style="width:70px;" title="Темп (скорость)" />
+      <span id="tempoLabel" style="font-weight:700;">1.0x</span>
+    </div>
+    <button class="btn btn-light" onclick="testVoice()">🔊 Звук</button>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="openTab('g1', this)">1. Crunch, Munch, Swish</button>
+  <button class="tab-btn" onclick="openTab('g2', this)">2. Figure It Out! (Сетка)</button>
+  <button class="tab-btn" onclick="openTab('g3', this)">3. Караоке-песня</button>
+  <button class="tab-btn" onclick="openTab('g4', this)">4. Семейный пикник</button>
+  <button class="tab-btn" onclick="openTab('g5', this)">5. Hot/Cold • Wet/Dry</button>
+  <button class="tab-btn" onclick="openTab('rules', this)">📖 Шпаргалка</button>
+  <button class="tab-btn" onclick="openTab('cert', this)">🏆 Сертификат</button>
+</nav>
+
+<main>
+  <!-- GAME 1 -->
+  <section id="panel-g1" class="panel active">
+    <div class="game-header">
+      <h2>1. «Crunch, Munch, Swish!» — Звуковая кухня</h2>
+      <button class="btn btn-secondary" onclick="speakWord(g1Current.word)">🔊 Произнести слово</button>
+    </div>
+    <div class="rule-box">
+      Распредели еду и напитки из Module 3 по звукам: <b>Crunch</b> (хрустим), <b>Munch</b> (жуём/чавкаем), <b>Swish</b> (пьём). За верный ответ: <b>+5 ⭐</b>.
+    </div>
+    <div class="food-stage">
+      <span class="big-emoji" id="g1Emoji">🍎</span>
+      <div class="food-word" id="g1Word">apples</div>
+      <div class="food-trans" id="g1Trans">яблоки</div>
+    </div>
+    <div class="buckets">
+      <button class="bucket b-crunch" onclick="checkG1('crunch')">
+        <h3>😬 CRUNCH!</h3>
+        <p>Хрустящее (apples, carrots, chips...)</p>
+      </button>
+      <button class="bucket b-munch" onclick="checkG1('munch')">
+        <h3>😋 MUNCH!</h3>
+        <p>Жуём (biscuits, burgers, pizza...)</p>
+      </button>
+      <button class="bucket b-swish" onclick="checkG1('swish')">
+        <h3>🥤 SWISH!</h3>
+        <p>Пьём (orange juice, milk, lemonade...)</p>
+      </button>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </section>
+
+  <!-- GAME 2 -->
+  <section id="panel-g2" class="panel">
+    <div class="game-header">
+      <h2>2. «Figure It Out!» — Шифр вкусов (упр. 4, стр. 51)</h2>
+      <button class="btn btn-secondary" onclick="speakWord(g2Current.clue)">🔊 Озвучить подсказку</button>
+    </div>
+    <div class="rule-box">
+      1) Найди клетку на сетке по координате (например, <b>A3</b>). 2) Выбери правильное предложение с окончанием <b>-s</b> (<i>Edward likes...</i>). За верный ответ: <b>+10 ⭐</b>.
+    </div>
+    <div class="grid-layout">
+      <div>
+        <table class="coord-table" id="coordTable"></table>
+      </div>
+      <div class="clue-card">
+        <div style="font-size:0.9rem;color:#0369a1;font-weight:700;">ЗАДАНИЕ ПО СЕТКЕ:</div>
+        <h3 id="g2ClueText" style="margin:6px 0 10px;font-size:1.35rem;">Edward likes A3</h3>
+        <div id="g2CellStatus" style="font-weight:700;color:#b45309;">Шаг 1: Кликни нужную клетку в таблице!</div>
+        <div class="option-list" id="g2Options"></div>
+      </div>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </section>
+
+  <!-- GAME 3 -->
+  <section id="panel-g3" class="panel">
+    <div class="game-header">
+      <h2>3. «Караоке-конструктор» — Песня с пропусками</h2>
+      <button class="btn btn-secondary" onclick="speakWord(g3Current.full)">🔊 Послушать строчку</button>
+    </div>
+    <div class="rule-box">
+      Вставь пропущенное слово из песни <i>«I like food, I love it!»</i> (стр. 50). За верный ответ: <b>+5 ⭐</b>.
+    </div>
+    <div class="song-box" id="g3Lyrics"></div>
+    <div class="word-bank" id="g3Bank"></div>
+    <div class="feedback" id="fb3"></div>
+  </section>
+
+  <!-- GAME 4 -->
+  <section id="panel-g4" class="panel">
+    <div class="game-header">
+      <h2>4. «Семейный пикник» — I like / My mother likes (упр. 5)</h2>
+      <button class="btn btn-secondary" onclick="speakBuiltSentence()">🔊 Озвучить фразу</button>
+    </div>
+    <div class="rule-box">
+      Выбери героя, правильную форму глагола (<b>like</b> или <b>likes</b>) и угощение, затем нажми «Проверить»! За каждую новую верную фразу: <b>+5 ⭐</b>.
+    </div>
+    <div class="sentence-builder">
+      <div class="builder-slot" id="slotSubj">I</div>
+      <div class="builder-slot" id="slotVerb">...</div>
+      <div class="builder-slot" id="slotFood">🍎 apples</div>
+    </div>
+    <div style="text-align:center;font-weight:700;margin-bottom:6px;">1. Кто говорит?</div>
+    <div class="choice-row">
+      <button class="btn btn-light" onclick="setSubj('I')">I (Я)</button>
+      <button class="btn btn-light" onclick="setSubj('My mother')">My mother (Мама)</button>
+      <button class="btn btn-light" onclick="setSubj('My father')">My father (Папа)</button>
+      <button class="btn btn-light" onclick="setSubj('My sister')">My sister (Сестра)</button>
+      <button class="btn btn-light" onclick="setSubj('My brother')">My brother (Брат)</button>
+      <button class="btn btn-light" onclick="setSubj('Edward')">Edward (Эдвард)</button>
+    </div>
+    <div style="text-align:center;font-weight:700;margin-bottom:6px;">2. Выбери глагол (внимание на -s!):</div>
+    <div class="choice-row">
+      <button class="btn btn-purple" onclick="setVerb('like')">like</button>
+      <button class="btn btn-purple" onclick="setVerb('likes')">likes</button>
+    </div>
+    <div style="text-align:center;font-weight:700;margin-bottom:6px;">3. Выбери еду или напиток:</div>
+    <div class="choice-row" id="g4FoodChoices"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="btn btn-primary" style="font-size:1.1rem;padding:12px 24px;" onclick="checkG4()">✅ Проверить предложение</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </section>
+
+  <!-- GAME 5 -->
+  <section id="panel-g5" class="panel">
+    <div class="game-header">
+      <h2>5. «Hot or Cold? Wet or Dry?» — Детектив вкусов</h2>
+      <button class="btn btn-secondary" onclick="speakWord(g5Current.word)">🔊 Произнести слово</button>
+    </div>
+    <div class="rule-box">
+      Вспомни второй куплет песни: <i>«Hot or cold, Wet or dry, I eat it any way!»</i> Определи свойство продукта. За верный ответ: <b>+5 ⭐</b>.
+    </div>
+    <div class="food-stage">
+      <div style="font-weight:700;color:var(--purple);margin-bottom:6px;" id="g5Question">Категория: HOT или COLD?</div>
+      <span class="big-emoji" id="g5Emoji">🍦</span>
+      <div class="food-word" id="g5Word">ice cream</div>
+      <div class="food-trans" id="g5Trans">мороженое</div>
+    </div>
+    <div class="duel-cards" id="g5Buttons"></div>
+    <div class="feedback" id="fb5"></div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="panel-rules" class="panel">
+    <div class="game-header">
+      <h2>📖 Шпаргалка по правилам и новым словам (Spotlight 3, Module 3)</h2>
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h3>1. Глагол LIKE и окончание -S</h3>
+        <p>Когда говорим о себе, окончание не нужно:</p>
+        <ul>
+          <li><b>I like</b> apples. — Я люблю яблоки.</li>
+        </ul>
+        <p>Когда говорим о ком-то одном (<b>he / she</b> — мама, папа, сестра, брат, друг), добавляем <b>-s</b>:</p>
+        <ul>
+          <li><b>My mother likes</b> chocolate cake.</li>
+          <li><b>My father likes</b> chicken and potatoes.</li>
+          <li><b>My sister likes</b> lemonade.</li>
+          <li><b>Edward likes</b> bananas.</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h3>2. Звуки еды и слова Module 3</h3>
+        <ul>
+          <li><b>Crunch!</b> (хрустеть): <i>apples, carrots, chips, popcorn, cucumbers</i>.</li>
+          <li><b>Munch!</b> (жевать): <i>biscuits, burgers, sandwiches, pizza, sausages, chicken</i>.</li>
+          <li><b>Swish!</b> (пить): <i>orange juice, milk, lemonade, water, tea</i>.</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h3>3. Прилагательные из 2-го куплета</h3>
+        <ul>
+          <li><b>Hot</b> [hɒt] — горячий (<i>tea, soup, pizza, potatoes</i>).</li>
+          <li><b>Cold</b> [kəʊld] — холодный (<i>ice cream, juice, lemonade</i>).</li>
+          <li><b>Wet</b> [wet] — влажный, жидкий (<i>soup, jelly, milk, juice</i>).</li>
+          <li><b>Dry</b> [draɪ] — сухой (<i>biscuits, crackers, chips, popcorn</i>).</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h3>4. Координаты в «Figure It Out!» (стр. 51)</h3>
+        <p>Буква сверху (<b>A–I</b>) + цифра слева (<b>1–9</b>):</p>
+        <ul>
+          <li><b>Edward likes A3</b> → <i>bananas</i></li>
+          <li><b>Penny likes E3</b> → <i>carrots</i></li>
+          <li><b>Martin likes H1</b> → <i>burgers</i></li>
+          <li><b>Lisa likes D6</b> → <i>ice cream</i></li>
+          <li><b>Daniel likes C4</b> → <i>apples</i></li>
+          <li><b>Jilly likes F2</b> → <i>biscuits</i></li>
+          <li><b>Бонус:</b> B5 (<i>pizza</i>), G7 (<i>chicken</i>), I8 (<i>lemonade</i>)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE -->
+  <section id="panel-cert" class="panel">
+    <div class="game-header no-print">
+      <h2>🏆 Сертификат знатока Spotlight 3</h2>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+    <div class="lock-overlay no-print" id="certLockBox">
+      Набери <b>120 звёзд ⭐</b> в мини-играх, чтобы открыть золотую печать! Сейчас у тебя: <b><span id="certStarsNow">0</span> / 120 ⭐</b>.
+      <br><button class="btn btn-accent" style="margin-top:8px;" onclick="unlockDemo()">🔓 Открыть сейчас (режим учителя)</button>
+    </div>
+    <div class="cert-wrapper">
+      <div style="font-size:3rem;">🏅🍎🏆</div>
+      <h1 class="cert-title">CERTIFICATE OF ACHIEVEMENT</h1>
+      <p style="font-size:1.1rem;color:#78350f;margin:4px 0;">Spotlight 3 • Module 3 • Unit 6b (pp. 50–51)</p>
+      <p style="font-size:1.05rem;margin-top:18px;">Настоящим сертификатом награждается</p>
+      <input type="text" class="cert-name-input" placeholder="Впиши имя ученика..." />
+      <p style="font-size:1.05rem;max-width:600px;margin:12px auto;line-height:1.5;">
+        за отличное знание лексики по теме <b>«I like food, I love it!»</b>, умение работать с координатной сеткой <b>«Figure it out!»</b> и безошибочное употребление конструкций <b>I like / He, She likes</b>.
+      </p>
+      <div style="margin-top:20px;font-weight:800;color:#b45309;font-size:1.2rem;" id="certSeal">
+        ⭐ В процессе выполнения заданий (цель: 120 ⭐)...
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// --- STATE & STARS ---
+let stars = 0;
+const TARGET_STARS = 120;
+let certUnlocked = false;
+
+function addStars(n) {
+  stars += n;
+  document.getElementById('starCount').textContent = stars;
+  document.getElementById('certStarsNow').textContent = stars;
+  if (stars >= TARGET_STARS && !certUnlocked) {
+    certUnlocked = true;
+    document.getElementById('certLockBox').innerHTML = '🎉 <b>Поздравляем! Сертификат полностью разблокирован!</b> Впиши имя и нажми «Распечатать».';
+    document.getElementById('certSeal').textContent = '🌟 ПОДТВЕРЖДЕНО: 120+ ЗВЁЗД • EXCELLENT WORK! 🌟';
+    playSfx('win');
+  }
+}
+
+function unlockDemo() {
+  certUnlocked = true;
+  document.getElementById('certLockBox').style.display = 'none';
+  document.getElementById('certSeal').textContent = '🌟 ПОДТВЕРЖДЕНО УЧИТЕЛЕМ • EXCELLENT WORK! 🌟';
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// --- WEB AUDIO SYNTHESIZER (3 MELODIES + TEMPO CONTROL + SFX) ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+let stepIdx = 0;
+let tempoMultiplier = 1.0;
+
+const melodies = {
+  sunny: {
+    wave: 'triangle',
+    lead: [523.25, 659.25, 783.99, 659.25, 698.46, 880.00, 783.99, 0, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25, 392.00, 0],
+    bass: [130.81, 0, 196.00, 0, 174.61, 0, 130.81, 0, 130.81, 0, 196.00, 0, 196.00, 0, 130.81, 0]
+  },
+  marimba: {
+    wave: 'sine',
+    lead: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 0, 440.00, 523.25, 659.25, 523.25, 587.33, 493.88, 392.00, 0],
+    bass: [196.00, 0, 146.83, 0, 164.81, 0, 196.00, 0, 220.00, 0, 164.81, 0, 146.83, 0, 196.00, 0]
+  },
+  arcade: {
+    wave: 'square',
+    lead: [659.25, 659.25, 0, 659.25, 0, 523.25, 659.25, 0, 783.99, 0, 0, 0, 392.00, 0, 0, 0],
+    bass: [130.81, 164.81, 196.00, 164.81, 130.81, 164.81, 196.00, 164.81, 196.00, 246.94, 293.66, 246.94, 196.00, 146.83, 196.00, 0]
+  }
+};
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type, vol) {
+  if (!audioCtx || freq === 0) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function startMusicLoop() {
+  clearInterval(musicTimer);
+  const track = melodies[document.getElementById('melodySelect').value];
+  const intervalMs = Math.round(260 / tempoMultiplier);
+  const volLead = track.wave === 'square' ? 0.035 : 0.075;
+  musicTimer = setInterval(() => {
+    playTone(track.lead[stepIdx % track.lead.length], (intervalMs / 1000) * 0.9, track.wave, volLead);
+    playTone(track.bass[stepIdx % track.bass.length], (intervalMs / 1000) * 1.1, 'sine', 0.09);
+    stepIdx++;
+  }, intervalMs);
+}
+
+function toggleMusic() {
+  initAudio();
+  const btn = document.getElementById('musicToggle');
+  if (!musicPlaying) {
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.style.background = '#d1fae5';
+    startMusicLoop();
+  } else {
+    musicPlaying = false;
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.style.background = '#fff';
+    clearInterval(musicTimer);
+  }
+}
+
+function changeMelody() {
+  if (musicPlaying) {
+    stepIdx = 0;
+    startMusicLoop();
+  }
+}
+
+function updateTempo() {
+  tempoMultiplier = parseFloat(document.getElementById('tempoSlider').value);
+  document.getElementById('tempoLabel').textContent = tempoMultiplier.toFixed(1) + 'x';
+  if (musicPlaying) {
+    startMusicLoop();
+  }
+}
+
+function playSfx(kind) {
+  initAudio();
+  if (kind === 'ok') {
+    playTone(523.25, 0.12, 'sine', 0.15);
+    setTimeout(() => playTone(659.25, 0.12, 'sine', 0.15), 90);
+    setTimeout(() => playTone(783.99, 0.22, 'sine', 0.15), 180);
+  } else if (kind === 'err') {
+    playTone(220, 0.25, 'sawtooth', 0.12);
+  } else if (kind === 'win') {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      setTimeout(() => playTone(f, 0.25, 'triangle', 0.18), i * 120);
+    });
+  }
+}
+
+// --- SPEECH SYNTHESIS ---
+function speakWord(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function testVoice() {
+  playSfx('ok');
+  speakWord('I like food, I love it!');
+}
+
+// --- GAME 1: CRUNCH, MUNCH, SWISH (WITH NEW WORDS) ---
+const g1Items = [
+  { word: 'apples', trans: 'яблоки', emoji: '🍎', cat: 'crunch' },
+  { word: 'carrots', trans: 'морковь', emoji: '🥕', cat: 'crunch' },
+  { word: 'chips', trans: 'чипсы / картофель фри', emoji: '🍟', cat: 'crunch' },
+  { word: 'popcorn', trans: 'попкорн', emoji: '🍿', cat: 'crunch' },
+  { word: 'biscuits', trans: 'печенье', emoji: '🍪', cat: 'munch' },
+  { word: 'burgers', trans: 'бургеры', emoji: '🍔', cat: 'munch' },
+  { word: 'sandwiches', trans: 'сэндвичи', emoji: '🥪', cat: 'munch' },
+  { word: 'pizza', trans: 'пицца', emoji: '🍕', cat: 'munch' },
+  { word: 'chicken', trans: 'курица', emoji: '🍗', cat: 'munch' },
+  { word: 'orange juice', trans: 'апельсиновый сок', emoji: '🧃', cat: 'swish' },
+  { word: 'milk', trans: 'молоко', emoji: '🥛', cat: 'swish' },
+  { word: 'lemonade', trans: 'лимонад', emoji: '🍋', cat: 'swish' },
+  { word: 'water', trans: 'вода', emoji: '💧', cat: 'swish' }
+];
+let g1Idx = 0;
+let g1Current = g1Items[0];
+
+function renderG1() {
+  g1Current = g1Items[g1Idx % g1Items.length];
+  document.getElementById('g1Emoji').textContent = g1Current.emoji;
+  document.getElementById('g1Word').textContent = g1Current.word;
+  document.getElementById('g1Trans').textContent = g1Current.trans;
+}
+
+function checkG1(cat) {
+  const fb = document.getElementById('fb1');
+  if (cat === g1Current.cat) {
+    fb.className = 'feedback fb-ok';
+    fb.textContent = `✅ Верно! ${g1Current.word} → ${cat.toUpperCase()}! (+5 ⭐)`;
+    playSfx('ok');
+    speakWord(`I like ${g1Current.word} that I can ${cat}`);
+    addStars(5);
+    g1Idx++;
+    setTimeout(() => { fb.textContent = ''; fb.className = 'feedback'; renderG1(); }, 1200);
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = '❌ Попробуй другой звук! Вспомни песню на стр. 50.';
+    playSfx('err');
+  }
+}
+
+// --- GAME 2: FIGURE IT OUT! GRID (EXPANDED WITH BONUS TASKS) ---
+const cols = ['A','B','C','D','E','F','G','H','I'];
+const g2Tasks = [
+  { name: 'Edward', coord: 'A3', food: 'bananas', emoji: '🍌' },
+  { name: 'Penny', coord: 'E3', food: 'carrots', emoji: '🥕' },
+  { name: 'Martin', coord: 'H1', food: 'burgers', emoji: '🍔' },
+  { name: 'Lisa', coord: 'D6', food: 'ice cream', emoji: '🍨' },
+  { name: 'Daniel', coord: 'C4', food: 'apples', emoji: '🍎' },
+  { name: 'Jilly', coord: 'F2', food: 'biscuits', emoji: '🍪' },
+  { name: 'Lulu', coord: 'B5', food: 'pizza', emoji: '🍕' },
+  { name: 'Larry', coord: 'G7', food: 'chicken', emoji: '🍗' },
+  { name: 'Maya', coord: 'I8', food: 'lemonade', emoji: '🍋' }
+];
+const fillerEmojis = ['🥛','🧃','🧀','🍰','🍓','🥪','🥚','🍿'];
+let g2Idx = 0;
+let g2Current = g2Tasks[0];
+let g2CellFound = false;
+
+function buildCoordTable() {
+  const tbl = document.getElementById('coordTable');
+  let html = '<tr><th></th>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  for (let r = 1; r <= 9; r++) {
+    html += `<tr><th>${r}</th>`;
+    for (let c = 0; c < cols.length; c++) {
+      const code = cols[c] + r;
+      const task = g2Tasks.find(t => t.coord === code);
+      const em = task ? task.emoji : fillerEmojis[(r * 7 + c * 3) % fillerEmojis.length];
+      html += `<td class="coord-cell" id="cell-${code}" onclick="clickCell('${code}')">${em}</td>`;
+    }
+    html += '</tr>';
+  }
+  tbl.innerHTML = html;
+}
+
+function renderG2() {
+  g2Current = g2Tasks[g2Idx % g2Tasks.length];
+  g2CellFound = false;
+  document.querySelectorAll('.coord-cell').forEach(el => el.classList.remove('selected'));
+  document.getElementById('g2ClueText').textContent = `${g2Current.name} likes ${g2Current.coord}`;
+  document.getElementById('g2CellStatus').textContent = `Шаг 1: Найди и нажми клетку ${g2Current.coord} в таблице!`;
+  document.getElementById('g2Options').innerHTML = '';
+}
+
+function clickCell(code) {
+  const fb = document.getElementById('fb2');
+  if (code === g2Current.coord) {
+    g2CellFound = true;
+    document.querySelectorAll('.coord-cell').forEach(el => el.classList.remove('selected'));
+    document.getElementById('cell-' + code).classList.add('selected');
+    document.getElementById('g2CellStatus').textContent = `✅ Клетка ${code} найдена (${g2Current.emoji})! Шаг 2: Выбери верную фразу:`;
+    playSfx('ok');
+    const opts = [
+      { text: `${g2Current.name} likes ${g2Current.food}.`, ok: true },
+      { text: `${g2Current.name} like ${g2Current.food}.`, ok: false },
+      { text: `${g2Current.name} likes orange juice.`, ok: false }
+    ].sort(() => Math.random() - 0.5);
+    document.getElementById('g2Options').innerHTML = opts.map(o =>
+      `<button class="opt-btn" onclick="checkG2Opt(${o.ok}, '${o.text}')">${o.text}</button>`
+    ).join('');
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = `❌ Это клетка ${code}, а нам нужна ${g2Current.coord}!`;
+    playSfx('err');
+  }
+}
+
+function checkG2Opt(isOk, text) {
+  const fb = document.getElementById('fb2');
+  if (isOk) {
+    fb.className = 'feedback fb-ok';
+    fb.textContent = `✅ Отлично! "${text}" (+10 ⭐)`;
+    playSfx('ok');
+    speakWord(text);
+    addStars(10);
+    g2Idx++;
+    setTimeout(() => { fb.textContent = ''; fb.className = 'feedback'; renderG2(); }, 1400);
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = '❌ Ошибка! Помни про окончание -s (likes) и картинку в клетке.';
+    playSfx('err');
+  }
+}
+
+// --- GAME 3: KARAOKE ---
+const g3Lines = [
+  { pre: 'I like apples I can ', ans: 'crunch', post: '!', full: 'I like apples I can crunch!', opts: ['crunch', 'swish', 'dry'] },
+  { pre: 'I like biscuits I can ', ans: 'munch', post: '!', full: 'I like biscuits I can munch!', opts: ['munch', 'cold', 'wet'] },
+  { pre: 'I like orange juice that I can ', ans: 'swish', post: ', swish, swish!', full: 'I like orange juice that I can swish, swish, swish!', opts: ['swish', 'crunch', 'hot'] },
+  { pre: 'I like food, I ', ans: 'love', post: ' it!', full: 'I like food, I love it!', opts: ['love', 'dry', 'milk'] },
+  { pre: 'I eat it every ', ans: 'day', post: '!', full: 'I eat it every day!', opts: ['day', 'wet', 'crunch'] },
+  { pre: 'Hot or ', ans: 'cold', post: ', wet or dry!', full: 'Hot or cold, wet or dry!', opts: ['cold', 'munch', 'apples'] },
+  { pre: 'Hot or cold, wet or ', ans: 'dry', post: '!', full: 'Hot or cold, wet or dry!', opts: ['dry', 'swish', 'juice'] },
+  { pre: 'I eat it any ', ans: 'way', post: '!', full: 'I eat it any way!', opts: ['way', 'hot', 'milk'] }
+];
+let g3Idx = 0;
+let g3Current = g3Lines[0];
+
+function renderG3() {
+  g3Current = g3Lines[g3Idx % g3Lines.length];
+  document.getElementById('g3Lyrics').innerHTML = `${g3Current.pre}<span class="blank-slot" id="g3Slot">???</span>${g3Current.post}`;
+  document.getElementById('g3Bank').innerHTML = g3Current.opts.map(w =>
+    `<button class="word-chip" onclick="checkG3('${w}')">${w}</button>`
+  ).join('');
+}
+
+function checkG3(word) {
+  const fb = document.getElementById('fb3');
+  if (word === g3Current.ans) {
+    document.getElementById('g3Slot').textContent = word;
+    fb.className = 'feedback fb-ok';
+    fb.textContent = `✅ Супер! Строчка спета верно! (+5 ⭐)`;
+    playSfx('ok');
+    speakWord(g3Current.full);
+    addStars(5);
+    g3Idx++;
+    setTimeout(() => { fb.textContent = ''; fb.className = 'feedback'; renderG3(); }, 1400);
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = '❌ Не совсем так! Попробуй другое слово.';
+    playSfx('err');
+  }
+}
+
+// --- GAME 4: FAMILY PICNIC (EXPANDED FOODS) ---
+const picnicFoods = [
+  { label: '🍎 apples', word: 'apples' },
+  { label: '🍌 bananas', word: 'bananas' },
+  { label: '🥕 carrots', word: 'carrots' },
+  { label: '🍪 biscuits', word: 'biscuits' },
+  { label: '🍨 ice cream', word: 'ice cream' },
+  { label: '🧃 orange juice', word: 'orange juice' },
+  { label: '🍕 pizza', word: 'pizza' },
+  { label: '🍗 chicken', word: 'chicken' },
+  { label: '🧀 cheese', word: 'cheese' },
+  { label: '🍋 lemonade', word: 'lemonade' },
+  { label: '🍫 chocolate', word: 'chocolate' }
+];
+let builtSubj = 'I';
+let builtVerb = '';
+let builtFood = picnicFoods[0];
+let g4CombosDone = new Set();
+
+function initG4() {
+  document.getElementById('g4FoodChoices').innerHTML = picnicFoods.map((f, idx) =>
+    `<button class="btn btn-light" onclick="setFood(${idx})">${f.label}</button>`
+  ).join('');
+}
+
+function setSubj(s) { builtSubj = s; document.getElementById('slotSubj').textContent = s; }
+function setVerb(v) { builtVerb = v; document.getElementById('slotVerb').textContent = v; }
+function setFood(idx) { builtFood = picnicFoods[idx]; document.getElementById('slotFood').textContent = builtFood.label; }
+
+function speakBuiltSentence() {
+  speakWord(`${builtSubj} ${builtVerb || 'like'} ${builtFood.word}`);
+}
+
+function checkG4() {
+  const fb = document.getElementById('fb4');
+  if (!builtVerb) {
+    fb.className = 'feedback fb-err';
+    fb.textContent = '⚠️ Сначала выбери глагол: like или likes!';
+    return;
+  }
+  const needLikes = (builtSubj !== 'I');
+  const isCorrect = (needLikes && builtVerb === 'likes') || (!needLikes && builtVerb === 'like');
+  const full = `${builtSubj} ${builtVerb} ${builtFood.word}.`;
+  if (isCorrect) {
+    const key = full;
+    if (!g4CombosDone.has(key)) {
+      g4CombosDone.add(key);
+      addStars(5);
+      fb.textContent = `✅ Правильно: "${full}" (+5 ⭐)`;
+    } else {
+      fb.textContent = `✅ Правильно: "${full}" (эта фраза уже была, составь новую для звёзд!)`;
+    }
+    fb.className = 'feedback fb-ok';
+    playSfx('ok');
+    speakWord(full);
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = needLikes
+      ? `❌ Для "${builtSubj}" (он/она) нужно окончание -s → likes!`
+      : '❌ После "I" (Я) окончание -s не ставится → I like!';
+    playSfx('err');
+  }
+}
+
+// --- GAME 5: HOT/COLD WET/DRY (EXPANDED) ---
+const g5Items = [
+  { word: 'ice cream', trans: 'мороженое', emoji: '🍨', mode: 'temp', ans: 'cold' },
+  { word: 'hot tea', trans: 'горячий чай', emoji: '☕', mode: 'temp', ans: 'hot' },
+  { word: 'biscuits', trans: 'печенье', emoji: '🍪', mode: 'wetdry', ans: 'dry' },
+  { word: 'orange juice', trans: 'апельсиновый сок', emoji: '🧃', mode: 'wetdry', ans: 'wet' },
+  { word: 'soup', trans: 'суп', emoji: '🍲', mode: 'temp', ans: 'hot' },
+  { word: 'milk', trans: 'молоко', emoji: '🥛', mode: 'wetdry', ans: 'wet' },
+  { word: 'popcorn', trans: 'попкорн', emoji: '🍿', mode: 'wetdry', ans: 'dry' },
+  { word: 'lemonade', trans: 'холодный лимонад', emoji: '🍋', mode: 'temp', ans: 'cold' },
+  { word: 'jelly', trans: 'желе', emoji: '🍮', mode: 'wetdry', ans: 'wet' },
+  { word: 'potatoes', trans: 'горячий картофель', emoji: '🥔', mode: 'temp', ans: 'hot' }
+];
+let g5Idx = 0;
+let g5Current = g5Items[0];
+
+function renderG5() {
+  g5Current = g5Items[g5Idx % g5Items.length];
+  document.getElementById('g5Emoji').textContent = g5Current.emoji;
+  document.getElementById('g5Word').textContent = g5Current.word;
+  document.getElementById('g5Trans').textContent = g5Current.trans;
+  const q = document.getElementById('g5Question');
+  const btns = document.getElementById('g5Buttons');
+  if (g5Current.mode === 'temp') {
+    q.textContent = 'Выбери: HOT (горячее) или COLD (холодное)?';
+    btns.innerHTML = `
+      <button class="duel-btn d-hot" onclick="checkG5('hot')">🔥 HOT</button>
+      <button class="duel-btn d-cold" onclick="checkG5('cold')">❄️ COLD</button>
+    `;
+  } else {
+    q.textContent = 'Выбери: WET (жидкое/влажное) или DRY (сухое)?';
+    btns.innerHTML = `
+      <button class="duel-btn d-wet" onclick="checkG5('wet')">💧 WET</button>
+      <button class="duel-btn d-dry" onclick="checkG5('dry')">🥨 DRY</button>
+    `;
+  }
+}
+
+function checkG5(choice) {
+  const fb = document.getElementById('fb5');
+  if (choice === g5Current.ans) {
+    fb.className = 'feedback fb-ok';
+    fb.textContent = `✅ Верно! ${g5Current.word} — ${choice.toUpperCase()}! (+5 ⭐)`;
+    playSfx('ok');
+    speakWord(`${g5Current.word}, ${choice}`);
+    addStars(5);
+    g5Idx++;
+    setTimeout(() => { fb.textContent = ''; fb.className = 'feedback'; renderG5(); }, 1100);
+  } else {
+    fb.className = 'feedback fb-err';
+    fb.textContent = '❌ Не угадал! Попробуй другой вариант.';
+    playSfx('err');
+  }
+}
+
+// INIT ALL
+renderG1();
+buildCoordTable();
+renderG2();
+renderG3();
+initG4();
+renderG5();
+</script>
+</body>
+</html>

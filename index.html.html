@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2 • Module 1: Now I Know! (pp. 42–43)</title>
+<style>
+  :root {
+    --bg: #f0f7ff;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .title-block p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.1s, background 0.2s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-white { background: #fff; color: var(--primary); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+  .stats-bar {
+    max-width: 900px;
+    margin: 14px auto 0;
+    background: rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: #fff;
+    color: var(--text);
+    border: 2px solid var(--border);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-btn.done {
+    border-color: var(--success);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .task-desc {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+  .question-box {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .speak-btn {
+    background: #e0e7ff;
+    color: var(--primary-dark);
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .opt-btn {
+    background: #fff;
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.correct {
+    background: #dcfce7;
+    border-color: var(--success);
+    color: #14532d;
+  }
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+  .house-map {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    background: #fef9c3;
+    border: 3px solid #eab308;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .room-cell {
+    background: #fff;
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .room-cell .emoji { font-size: 2rem; }
+  .room-cell .rname { font-weight: 700; margin: 4px 0; }
+  .room-cell .person {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .word-chip {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .sentence-area {
+    min-height: 44px;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+  }
+  .cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+  .cheat-table th, .cheat-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .cheat-table th { background: #eff6ff; }
+
+  /* Certificate */
+  .cert-box {
+    border: 8px double #eab308;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    padding: 28px;
+    border-radius: 16px;
+    text-align: center;
+    position: relative;
+  }
+  .cert-box h1 {
+    color: #b45309;
+    font-size: 1.8rem;
+    margin: 0 0 6px;
+    letter-spacing: 1px;
+  }
+  .cert-name-input {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    border-bottom: 2px dashed #b45309;
+    background: transparent;
+    padding: 4px 12px;
+    margin: 10px 0;
+    color: var(--text);
+    width: 80%;
+    max-width: 340px;
+  }
+  .cert-stars { font-size: 2rem; margin: 10px 0; }
+  .cert-breakdown {
+    text-align: left;
+    max-width: 440px;
+    margin: 14px auto;
+    background: #fef3c7;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-block">
+      <h1>🏡 Spotlight 2 • Module 1: Now I Know!</h1>
+      <p>Подготовка к контрольной работе (стр. 42–43) • Озвучка и сертификат</p>
+    </div>
+    <div class="controls">
+      <button class="btn-white" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+      <button class="btn-accent" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn-success" onclick="openCert()">🏆 Сертификат</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <span>⭐ Звёзды: <strong id="scoreDisplay">0</strong> / 22</span>
+    <span>🎯 Выполнено игр: <strong id="gamesDoneDisplay">0</strong> / 5</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" id="tab0" onclick="switchTab(0)">1️⃣ Где кто в доме?</button>
+    <button class="tab-btn" id="tab1" onclick="switchTab(1)">2️⃣ Комнаты в доме</button>
+    <button class="tab-btn" id="tab2" onclick="switchTab(2)">3️⃣ Слово и картинка</button>
+    <button class="tab-btn" id="tab3" onclick="switchTab(3)">4️⃣ Цвет и предмет</button>
+    <button class="tab-btn" id="tab4" onclick="switchTab(4)">5️⃣ Вежливый диалог</button>
+  </div>
+
+  <!-- GAME 1 -->
+  <div class="card game-panel" id="panel0">
+    <h2>
+      <span>Игра 1. Где кто находится? (Упр. 1, стр. 42)</span>
+      <button class="speak-btn" onclick="speak('Where is Daddy? He is in the bedroom.')">🔊 Образец</button>
+    </h2>
+    <p class="task-desc">Посмотри на план домика и ответь на вопросы <b>Where's ...?</b> Выбери правильный ответ (He's / She's in the ...).</p>
+
+    <div class="house-map">
+      <div class="room-cell">
+        <div class="emoji">🛏️</div>
+        <div class="rname">bedroom (спальня)</div>
+        <div class="person">👨 Daddy (папа)</div>
+      </div>
+      <div class="room-cell">
+        <div class="emoji">🛁</div>
+        <div class="rname">bathroom (ванная)</div>
+        <div class="person">👧 Lulu (Лулу)</div>
+      </div>
+      <div class="room-cell">
+        <div class="emoji">🍳</div>
+        <div class="rname">kitchen (кухня)</div>
+        <div class="person">👩 Mummy (мама)</div>
+      </div>
+      <div class="room-cell">
+        <div class="emoji">🛋️</div>
+        <div class="rname">living room (гостиная)</div>
+        <div class="person">👴 Grandpa (дедушка)</div>
+      </div>
+      <div class="room-cell" style="grid-column: span 2;">
+        <div class="emoji">🌳</div>
+        <div class="rname">garden (сад)</div>
+        <div class="person">👦 Larry (Ларри) & 👵 Grandma (бабушка)</div>
+      </div>
+    </div>
+
+    <div id="g1Container"></div>
+  </div>
+
+  <!-- GAME 2 -->
+  <div class="card game-panel" id="panel1" style="display:none;">
+    <h2>
+      <span>Игра 2. Расскажи о своём доме (Упр. 2, стр. 42)</span>
+      <button class="speak-btn" onclick="speak('I have got a kitchen, a bedroom and a bathroom.')">🔊 Образец</button>
+    </h2>
+    <p class="task-desc">Собери английские предложения из слов по порядку. Нажимай на слова внизу, чтобы составить фразу.</p>
+    <div id="g2Container"></div>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="card game-panel" id="panel2" style="display:none;">
+    <h2>
+      <span>Игра 3. Прочитай слово и выбери картинку (Упр. 3, стр. 43)</span>
+      <button class="speak-btn" onclick="speak('garden, bathroom, living room, bedroom')">🔊 Все слова</button>
+    </h2>
+    <p class="task-desc">Нажми на кнопку озвучки, прочитай слово и выбери подходящую комнату или место.</p>
+    <div id="g3Container"></div>
+  </div>
+
+  <!-- GAME 4 -->
+  <div class="card game-panel" id="panel3" style="display:none;">
+    <h2>
+      <span>Игра 4. Цвет и предмет (Упр. 4, стр. 43)</span>
+      <button class="speak-btn" onclick="speak('a black chair, a blue bath, a green tree house, a yellow radio, a red bed, a brown table')">🔊 Все фразы</button>
+    </h2>
+    <p class="task-desc">Прочитай словосочетание (цвет + предмет) и выбери правильный рисунок!</p>
+    <div id="g4Container"></div>
+  </div>
+
+  <!-- GAME 5 -->
+  <div class="card game-panel" id="panel4" style="display:none;">
+    <h2>
+      <span>Игра 5. Вежливая просьба за столом (Упр. 5, стр. 43)</span>
+      <button class="speak-btn" onclick="speak('Can I have a burger, please? Here you are. Thank you.')">🔊 Образец</button>
+    </h2>
+    <p class="task-desc">Закончи мини-диалоги вежливыми словами (<b>please</b>, <b>a / an</b>, <b>Here you are</b>).</p>
+    <div id="g5Container"></div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET MODAL -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">📖 Шпаргалка • Spotlight 2 (Module 1)</h2>
+      <button class="btn-outline" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    </div>
+    <table class="cheat-table">
+      <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th>Озвучка</th></tr>
+      <tr><td><b>kitchen</b></td><td>[ˈkɪtʃɪn]</td><td>кухня</td><td><button class="speak-btn" onclick="speak('kitchen')">🔊</button></td></tr>
+      <tr><td><b>bedroom</b></td><td>[ˈbedruːm]</td><td>спальня</td><td><button class="speak-btn" onclick="speak('bedroom')">🔊</button></td></tr>
+      <tr><td><b>bathroom</b></td><td>[ˈbɑːθruːm]</td><td>ванная комната</td><td><button class="speak-btn" onclick="speak('bathroom')">🔊</button></td></tr>
+      <tr><td><b>living room</b></td><td>[ˈlɪvɪŋ ruːm]</td><td>гостиная</td><td><button class="speak-btn" onclick="speak('living room')">🔊</button></td></tr>
+      <tr><td><b>garden</b></td><td>[ˈɡɑːdn]</td><td>сад</td><td><button class="speak-btn" onclick="speak('garden')">🔊</button></td></tr>
+      <tr><td><b>tree house</b></td><td>[ˈtriː haʊs]</td><td>домик на дереве</td><td><button class="speak-btn" onclick="speak('tree house')">🔊</button></td></tr>
+      <tr><td><b>chair / table</b></td><td>[tʃeə] / [ˈteɪbl]</td><td>стул / стол</td><td><button class="speak-btn" onclick="speak('chair, table')">🔊</button></td></tr>
+      <tr><td><b>bed / bath / radio</b></td><td>[bed] / [bɑːθ] / [ˈreɪdɪəʊ]</td><td>кровать / ванна / радио</td><td><button class="speak-btn" onclick="speak('bed, bath, radio')">🔊</button></td></tr>
+    </table>
+    <div style="background:#f0fdf4; border:1px solid #86efac; padding:12px; border-radius:10px; font-size:0.92rem;">
+      <b>💡 Главные правила к контрольной:</b><br>
+      1. <b>Where's Daddy?</b> (Где папа?) → <b>He's</b> in the bedroom. (Он в спальне — для мужчин/мальчиков <b>He's</b>).<br>
+      2. <b>Where's Mummy?</b> (Где мама?) → <b>She's</b> in the kitchen. (Она на кухне — для женщин/девочек <b>She's</b>).<br>
+      3. <b>I've got a ...</b> — У меня есть ... (перечисляем комнаты).<br>
+      4. <b>Can I have ..., please?</b> — Можно мне ..., пожалуйста? → <b>Here you are.</b> (Вот, пожалуйста.)
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong>🎉 Твой результат готов!</strong>
+      <button class="btn-outline" onclick="closeModal('certModal')">✖ Закрыть</button>
+    </div>
+    <div id="certPrintArea">
+      <div class="cert-box">
+        <div style="font-size:2.5rem;">🏆</div>
+        <h1>СЕРТИФИКАТ</h1>
+        <p style="margin:0; color:#78350f; font-weight:600;">Успешная подготовка к контрольной работе<br>Spotlight 2 • Module 1 «Now I Know!»</p>
+        <p style="margin:14px 0 4px;">Награждается ученик(ца):</p>
+        <input type="text" class="cert-name-input" id="studentName" placeholder="Введи имя и фамилию" value="Юный знаток английского">
+        <div class="cert-stars" id="certStars">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:1.15rem; font-weight:700;">Набрано баллов: <span id="certScore">0</span> из 22 (<span id="certPercent">0</span>%)</div>
+        <div style="font-size:1.05rem; margin-top:4px; color:#15803d; font-weight:700;" id="certGrade">Оценка: 5 (Отлично!)</div>
+        <div class="cert-breakdown" id="certBreakdown"></div>
+        <div style="margin-top:16px; font-size:0.85rem; color:#64748b;">Дата: <span id="certDate"></span> • Молодец! Keep it up!</div>
+      </div>
+    </div>
+    <div class="no-print" style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
+      <button class="btn-primary" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+      <button class="btn-accent" onclick="playVictoryFanfare()">🎺 Фанфары!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- AUDIO & SPEECH ENGINE ---
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playTone(freq, duration = 0.25, type = 'triangle', gainVal = 0.12) {
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playCorrectSound() {
+  playTone(523.25, 0.15, 'sine', 0.15);
+  setTimeout(() => playTone(659.25, 0.15, 'sine', 0.15), 110);
+  setTimeout(() => playTone(783.99, 0.28, 'sine', 0.18), 220);
+}
+
+function playWrongSound() {
+  playTone(220, 0.2, 'sawtooth', 0.1);
+  setTimeout(() => playTone(185, 0.3, 'sawtooth', 0.1), 160);
+}
+
+function playVictoryFanfare() {
+  const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+  const times = [0, 140, 280, 420, 620, 780];
+  notes.forEach((n, i) => {
+    setTimeout(() => playTone(n, 0.28, 'triangle', 0.18), times[i]);
+  });
+}
+
+// Gentle cheerful background melody (Web Audio loop)
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  329.63, 392.00, 493.88, 392.00,
+  261.63, 392.00, 329.63, 261.63
+];
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (!musicPlaying) {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.classList.remove('btn-white');
+    btn.classList.add('btn-accent');
+    musicTimer = setInterval(() => {
+      if (musicPlaying) {
+        playTone(melody[noteIndex % melody.length], 0.35, 'sine', 0.05);
+        noteIndex++;
+      }
+    }, 450);
+  } else {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.classList.remove('btn-accent');
+    btn.classList.add('btn-white');
+  }
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.88;
+    utter.pitch = 1.05;
+    window.speechSynthesis.speak(utter);
+  } else {
+    playTone(440, 0.15);
+  }
+}
+
+// --- GAME DATA ---
+const scores = [0, 0, 0, 0, 0];
+const maxScores = [5, 4, 4, 6, 3];
+const solvedSet = new Set();
+
+function addStar(gameIdx, qKey) {
+  if (!solvedSet.has(qKey)) {
+    solvedSet.add(qKey);
+    scores[gameIdx]++;
+    updateStats();
+  }
+}
+
+function updateStats() {
+  const total = scores.reduce((a, b) => a + b, 0);
+  document.getElementById('scoreDisplay').textContent = total;
+  let doneCount = 0;
+  scores.forEach((s, idx) => {
+    const tab = document.getElementById('tab' + idx);
+    if (s === maxScores[idx]) {
+      doneCount++;
+      tab.classList.add('done');
+    }
+  });
+  document.getElementById('gamesDoneDisplay').textContent = doneCount;
+}
+
+// GAME 1 DATA
+const g1Questions = [
+  {
+    q: "1. Where's Daddy?",
+    tts: "Where's Daddy?",
+    opts: ["He's in the bedroom.", "She's in the kitchen.", "He's in the garden."],
+    ans: 0
+  },
+  {
+    q: "2. Where's Mummy?",
+    tts: "Where's Mummy?",
+    opts: ["He's in the kitchen.", "She's in the kitchen.", "She's in the bathroom."],
+    ans: 1
+  },
+  {
+    q: "3. Where's Lulu?",
+    tts: "Where's Lulu?",
+    opts: ["She's in the living room.", "He's in the bathroom.", "She's in the bathroom."],
+    ans: 2
+  },
+  {
+    q: "4. Where's Grandpa?",
+    tts: "Where's Grandpa?",
+    opts: ["He's in the living room.", "She's in the living room.", "He's in the bedroom."],
+    ans: 0
+  },
+  {
+    q: "5. Where's Larry?",
+    tts: "Where's Larry?",
+    opts: ["She's in the garden.", "He's in the garden.", "He's in the kitchen."],
+    ans: 1
+  }
+];
+
+function renderG1() {
+  const c = document.getElementById('g1Container');
+  c.innerHTML = g1Questions.map((item, idx) => `
+    <div class="question-box">
+      <div class="q-header">
+        <span class="q-title">${item.q}</span>
+        <button class="speak-btn" onclick="speak('${item.tts.replace(/'/g, "\'")}')">🔊 Послушать</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="g1_${idx}_${oIdx}" onclick="checkMCQ(0, 'g1_${idx}', ${oIdx}, ${item.ans}, 'g1_${idx}_${oIdx}', '${opt.replace(/'/g, "\'")}')">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// GAME 2 DATA (Sentence Builder)
+const g2Questions = [
+  { ru: "1. У меня есть кухня.", words: ["I've", "got", "a", "kitchen."], target: "I've got a kitchen." },
+  { ru: "2. У меня есть спальня.", words: ["got", "bedroom.", "I've", "a"], target: "I've got a bedroom." },
+  { ru: "3. У меня есть ванная комната.", words: ["a", "bathroom.", "I've", "got"], target: "I've got a bathroom." },
+  { ru: "4. У меня есть гостиная и сад.", words: ["living room", "I've", "a", "got", "and a garden."], target: "I've got a living room and a garden." }
+];
+const g2State = g2Questions.map(() => []);
+
+function renderG2() {
+  const c = document.getElementById('g2Container');
+  c.innerHTML = g2Questions.map((item, idx) => `
+    <div class="question-box">
+      <div class="q-header">
+        <span class="q-title">${item.ru}</span>
+        <button class="speak-btn" onclick="speak('${item.target.replace(/'/g, "\'")}')">🔊 Подсказка</button>
+      </div>
+      <div class="sentence-area" id="g2_area_${idx}">
+        <span style="color:#94a3b8; font-size:0.9rem;">Нажимай на слова ниже...</span>
+      </div>
+      <div class="word-bank">
+        ${item.words.map((w, wIdx) => `
+          <button class="word-chip" id="g2_w_${idx}_${wIdx}" onclick="pickWord(${idx}, ${wIdx})">${w}</button>
+        `).join('')}
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn-primary" onclick="checkSentence(${idx})">✔ Проверить</button>
+        <button class="btn-outline" onclick="resetSentence(${idx})">↺ Сбросить</button>
+        <span id="g2_msg_${idx}" style="font-weight:700; align-self:center;"></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function pickWord(qIdx, wIdx) {
+  const btn = document.getElementById(`g2_w_${qIdx}_${wIdx}`);
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.style.opacity = '0.4';
+  const word = g2Questions[qIdx].words[wIdx];
+  g2State[qIdx].push(word);
+  speak(word);
+  document.getElementById(`g2_area_${qIdx}`).innerHTML = g2State[qIdx]
+    .map(w => `<span class="word-chip" style="background:#dbeafe;">${w}</span>`).join('');
+}
+
+function resetSentence(qIdx) {
+  g2State[qIdx] = [];
+  document.getElementById(`g2_area_${qIdx}`).innerHTML = '<span style="color:#94a3b8; font-size:0.9rem;">Нажимай на слова ниже...</span>';
+  document.getElementById(`g2_msg_${qIdx}`).textContent = '';
+  g2Questions[qIdx].words.forEach((_, wIdx) => {
+    const btn = document.getElementById(`g2_w_${qIdx}_${wIdx}`);
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  });
+}
+
+function checkSentence(qIdx) {
+  const built = g2State[qIdx].join(' ');
+  const target = g2Questions[qIdx].target;
+  const msg = document.getElementById(`g2_msg_${qIdx}`);
+  if (built === target) {
+    msg.style.color = 'var(--success)';
+    msg.textContent = '✅ Отлично!';
+    playCorrectSound();
+    speak(target);
+    addStar(1, `g2_${qIdx}`);
+  } else {
+    msg.style.color = 'var(--danger)';
+    msg.textContent = '❌ Попробуй ещё раз!';
+    playWrongSound();
+  }
+}
+
+// GAME 3 DATA (Упр. 3 стр. 43: garden, bathroom, living room, bedroom)
+const g3Questions = [
+  {
+    word: "1. garden",
+    opts: [
+      { icon: "🌳🌸", label: "Сад с деревьями и цветами" },
+      { icon: "🛁🧼", label: "Ванная комната с душем" },
+      { icon: "🛏️🧸", label: "Спальня с кроватью" }
+    ],
+    ans: 0
+  },
+  {
+    word: "2. bathroom",
+    opts: [
+      { icon: "🛋️📺", label: "Гостиная с диваном" },
+      { icon: "🛁🚿", label: "Ванная комната с ванной" },
+      { icon: "🍳🍽️", label: "Кухня с плитой" }
+    ],
+    ans: 1
+  },
+  {
+    word: "3. living room",
+    opts: [
+      { icon: "🛏️⏰", label: "Спальня с будильником" },
+      { icon: "🌳🦋", label: "Сад на улице" },
+      { icon: "🛋️🖼️", label: "Гостиная с креслом и картиной" }
+    ],
+    ans: 2
+  },
+  {
+    word: "4. bedroom",
+    opts: [
+      { icon: "🛏️🌙", label: "Спальня с кроватью и подушкой" },
+      { icon: "🛁🪥", label: "Ванная с зубной щёткой" },
+      { icon: "🛋️📚", label: "Гостиная с книжной полкой" }
+    ],
+    ans: 0
+  }
+];
+
+function renderG3() {
+  const c = document.getElementById('g3Container');
+  c.innerHTML = g3Questions.map((item, idx) => {
+    const cleanWord = item.word.replace(/^\d+\.\s*/, '');
+    return `
+    <div class="question-box">
+      <div class="q-header">
+        <span class="q-title">${item.word}</span>
+        <button class="speak-btn" onclick="speak('${cleanWord}')">🔊 Произнести</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="g3_${idx}_${oIdx}" onclick="checkMCQ(2, 'g3_${idx}', ${oIdx}, ${item.ans}, 'g3_${idx}_${oIdx}', '${cleanWord}')">
+            <span style="font-size:2rem;">${opt.icon}</span>
+            <span>${opt.label}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// GAME 4 DATA (Упр. 4 стр. 43: a black chair, a blue bath, a green tree house, a yellow radio, a red bed, a brown table)
+const g4Questions = [
+  {
+    phrase: "1. a black chair",
+    opts: [
+      { color: "#1e293b", icon: "🪑", label: "Чёрный стул" },
+      { color: "#2563eb", icon: "🪑", label: "Синий стул" }
+    ],
+    ans: 0
+  },
+  {
+    phrase: "2. a blue bath",
+    opts: [
+      { color: "#16a34a", icon: "🛁", label: "Зелёная ванна" },
+      { color: "#2563eb", icon: "🛁", label: "Синяя ванна" }
+    ],
+    ans: 1
+  },
+  {
+    phrase: "3. a green tree house",
+    opts: [
+      { color: "#16a34a", icon: "🏡🌳", label: "Зелёный домик на дереве" },
+      { color: "#eab308", icon: "🏡🌳", label: "Жёлтый домик на дереве" }
+    ],
+    ans: 0
+  },
+  {
+    phrase: "4. a yellow radio",
+    opts: [
+      { color: "#2563eb", icon: "📻", label: "Синее радио" },
+      { color: "#eab308", icon: "📻", label: "Жёлтое радио" }
+    ],
+    ans: 1
+  },
+  {
+    phrase: "5. a red bed",
+    opts: [
+      { color: "#78350f", icon: "🛏️", label: "Коричневая кровать" },
+      { color: "#dc2626", icon: "🛏️", label: "Красная кровать" }
+    ],
+    ans: 1
+  },
+  {
+    phrase: "6. a brown table",
+    opts: [
+      { color: "#78350f", icon: "🪵", label: "Коричневый стол" },
+      { color: "#1e293b", icon: "🪵", label: "Чёрный стол" }
+    ],
+    ans: 0
+  }
+];
+
+function renderG4() {
+  const c = document.getElementById('g4Container');
+  c.innerHTML = g4Questions.map((item, idx) => {
+    const cleanPhrase = item.phrase.replace(/^\d+\.\s*/, '');
+    return `
+    <div class="question-box">
+      <div class="q-header">
+        <span class="q-title">${item.phrase}</span>
+        <button class="speak-btn" onclick="speak('${cleanPhrase}')">🔊 Произнести</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="g4_${idx}_${oIdx}" onclick="checkMCQ(3, 'g4_${idx}', ${oIdx}, ${item.ans}, 'g4_${idx}_${oIdx}', '${cleanPhrase}')">
+            <span style="display:inline-block; width:46px; height:46px; line-height:46px; border-radius:12px; background:${opt.color}; color:#fff; font-size:1.6rem;">${opt.icon}</span>
+            <span>${opt.label}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// GAME 5 DATA (Упр. 5 стр. 43: Can I have ..., please? Here you are.)
+const g5Questions = [
+  {
+    q: "1. A: Can I have ____ apple, please? 🍎",
+    tts: "Can I have an apple, please?",
+    opts: ["a", "an", "are"],
+    ans: 1
+  },
+  {
+    q: "2. A: Can I have a banana, ____? 🍌",
+    tts: "Can I have a banana, please?",
+    opts: ["please", "hello", "goodbye"],
+    ans: 0
+  },
+  {
+    q: "3. B: ____ you are. Thank you! 🥪",
+    tts: "Here you are. Thank you!",
+    opts: ["Where", "Here", "He's"],
+    ans: 1
+  }
+];
+
+function renderG5() {
+  const c = document.getElementById('g5Container');
+  c.innerHTML = g5Questions.map((item, idx) => `
+    <div class="question-box">
+      <div class="q-header">
+        <span class="q-title">${item.q}</span>
+        <button class="speak-btn" onclick="speak('${item.tts.replace(/'/g, "\'")}')">🔊 Послушать</button>
+      </div>
+      <div class="options-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="g5_${idx}_${oIdx}" onclick="checkMCQ(4, 'g5_${idx}', ${oIdx}, ${item.ans}, 'g5_${idx}_${oIdx}', '${item.tts.replace(/'/g, "\'")}')">
+            <strong>${opt}</strong>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkMCQ(gameIdx, qKey, chosen, correct, btnId, ttsText) {
+  const btn = document.getElementById(btnId);
+  if (chosen === correct) {
+    btn.classList.remove('wrong');
+    btn.classList.add('correct');
+    playCorrectSound();
+    speak(ttsText);
+    addStar(gameIdx, qKey);
+  } else {
+    btn.classList.add('wrong');
+    playWrongSound();
+  }
+}
+
+function switchTab(idx) {
+  document.querySelectorAll('.game-panel').forEach((p, i) => {
+    p.style.display = i === idx ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function openCert() {
+  const total = scores.reduce((a, b) => a + b, 0);
+  const maxTotal = maxScores.reduce((a, b) => a + b, 0);
+  const pct = Math.round((total / maxTotal) * 100);
+  document.getElementById('certScore').textContent = total;
+  document.getElementById('certPercent').textContent = pct;
+
+  let grade = 'Потренируйся ещё немного! 💪';
+  let stars = '⭐⭐';
+  if (pct >= 85) { grade = 'Оценка: 5 (Отлично!) 🌟'; stars = '⭐⭐⭐⭐⭐'; }
+  else if (pct >= 65) { grade = 'Оценка: 4 (Хорошо!) 👍'; stars = '⭐⭐⭐⭐'; }
+  else if (pct >= 45) { grade = 'Оценка: 3 (Неплохо, повтори слова!) 📖'; stars = '⭐⭐⭐'; }
+
+  document.getElementById('certGrade').textContent = grade;
+  document.getElementById('certStars').textContent = stars;
+
+  const names = [
+    "1. Где кто в доме?",
+    "2. Комнаты в доме",
+    "3. Слово и картинка",
+    "4. Цвет и предмет",
+    "5. Вежливый диалог"
+  ];
+  document.getElementById('certBreakdown').innerHTML = names.map((n, i) =>
+    `<div>${n}: <strong>${scores[i]} / ${maxScores[i]}</strong></div>`
+  ).join('');
+
+  const d = new Date();
+  document.getElementById('certDate').textContent = d.toLocaleDateString('ru-RU');
+  openModal('certModal');
+  if (pct >= 65) playVictoryFanfare();
+}
+
+// Init
+renderG1();
+renderG2();
+renderG3();
+renderG4();
+renderG5();
+</script>
+</body>
+</html>
